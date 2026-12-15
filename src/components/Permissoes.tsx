@@ -1,0 +1,12 @@
+import {useEffect,useState} from "react";import {api} from "../api/client";
+type Matrix=Record<string,string[]>;type Profile={id:string;descricao:string};
+const ops=["consultar","incluir","editar","excluir"];
+const labels:Record<string,string>={clientes:"Clientes",fornecedores:"Fornecedores",grupos:"Grupos",tipos:"Tipos",servicos:"Serviços",produtos:"Produtos",unidades:"Unidades de medida"};
+export default function Permissoes({token}:{token:string}){
+const [profiles,setProfiles]=useState<Profile[]>([]),[profile,setProfile]=useState(""),[matrix,setMatrix]=useState<Matrix>({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
+useEffect(()=>{api("/admin/perfis","GET",undefined,token).then(setProfiles).catch(e=>setMessage(String(e)))},[token]);
+useEffect(()=>{let active=true;setMatrix({});setMessage("");if(profile)api("/admin/permissoes/"+encodeURIComponent(profile),"GET",undefined,token).then(r=>{if(active)setMatrix(r)}).catch(e=>{if(active)setMessage(String(e))});return()=>{active=false}},[profile,token]);
+function toggle(m:string,o:string){setMatrix(old=>{let v=old[m]||[];v=v.includes(o)?v.filter(x=>x!==o):[...v,o];if(o==="consultar"&&!v.includes(o))v=[];else if(v.length&&!v.includes("consultar"))v=["consultar",...v];return {...old,[m]:v}})}
+async function save(){setBusy(true);try{setMatrix(await api("/admin/permissoes/"+encodeURIComponent(profile),"PUT",matrix,token));setMessage("Permissões salvas.")}catch(e){setMessage(String(e))}finally{setBusy(false)}}
+return <div className="registry"><h1>Permissões por perfil</h1><label>Perfil<select disabled={busy} value={profile} onChange={e=>setProfile(e.target.value)}><option value="">Selecione</option>{profiles.map(p=><option key={p.id} value={p.id}>{p.descricao}</option>)}</select></label>{profile&&Object.keys(matrix).length>0&&<><div className="tablewrap"><table><thead><tr><th>Módulo</th>{ops.map(o=><th key={o}>{o}</th>)}</tr></thead><tbody>{Object.entries(matrix).map(([m,v])=><tr key={m}><td>{labels[m]||m}</td>{ops.map(o=><td key={o}><input type="checkbox" style={{width:"auto"}} disabled={profile==="ADMIN"||busy} checked={v.includes(o)} onChange={()=>toggle(m,o)}/></td>)}</tr>)}</tbody></table></div><button disabled={profile==="ADMIN"||busy} onClick={save}>Salvar permissões</button></>}{message&&<p role="status">{message}</p>}</div>
+}
