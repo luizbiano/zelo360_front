@@ -4,8 +4,8 @@ const labels:Record<string,string>={clientes:"Clientes",fornecedores:"Fornecedor
 export default function Cadastros({categoria,token,write}:{categoria:string;token:string;write:boolean}){
 const [rows,setRows]=useState<Row[]>([]),[parents,setParents]=useState<Row[]>([]),[search,setSearch]=useState(""),[offset,setOffset]=useState(0),[total,setTotal]=useState(0),[edit,setEdit]=useState<Partial<Row>|null>(null),[error,setError]=useState(""),[busy,setBusy]=useState(false);
 const [units,setUnits]=useState<string[]>([]);
-const unitLabels:Record<string,string>={"UN":"Unidade","M":"Metro linear","M²":"Metro quadrado","M³":"Metro cúbico","CM":"Centímetro","MM":"Milímetro","KG":"Quilograma","G":"Grama","L":"Litro","ML":"Mililitro","H":"Hora","DIA":"Diária","SV":"Serviço","VB":"Verba","CX":"Caixa","PCT":"Pacote","SC":"Saco","LT":"Lata","GL":"Galão","RL":"Rolo","KIT":"Kit","PAR":"Par","BR":"Barra","BD":"Balde"};
-useEffect(()=>{let active=true;api("/cadastros/unidades","GET",undefined,token).then(r=>{if(active)setUnits(r)}).catch(e=>{if(active)setError(String(e))});return()=>{active=false}},[token]);
+const [unitLabels,setUnitLabels]=useState<Record<string,string>>({});
+useEffect(()=>{let active=true;api("/unidades/","GET",undefined,token).then((r:{sigla:string;descricao:string}[])=>{if(active){setUnits(r.map(u=>u.sigla));setUnitLabels(Object.fromEntries(r.map(u=>[u.sigla,u.descricao])))}}).catch(e=>{if(active)setError(String(e))});return()=>{active=false}},[token]);
 const parent=categoria==="tipos"?"grupos":categoria==="servicos"?"tipos":"";
 const contact=["clientes","fornecedores"].includes(categoria),price=["servicos","produtos"].includes(categoria);
 async function load(){try{const r=await api("/cadastros/"+categoria+"/page?limit=20&offset="+offset+"&search="+encodeURIComponent(search),"GET",undefined,token);setRows(r.data);setTotal(r.total);setError("");}catch(e){setError(String(e));}}
