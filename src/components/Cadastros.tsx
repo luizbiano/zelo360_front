@@ -1,11 +1,11 @@
 import {useEffect,useState} from "react";import type {FormEvent} from "react";import {api} from "../api/client";
 type Row={id:number;nome:string;documento?:string;email?:string;telefone?:string;endereco?:string;unidade?:string;preco?:string;pai_id?:number};
 const labels:Record<string,string>={clientes:"Clientes",fornecedores:"Fornecedores",grupos:"Grupos de serviço",tipos:"Tipos de serviço",servicos:"Serviços",produtos:"Produtos"};
-export default function Cadastros({categoria,token,operations}:{categoria:string;token:string;operations:string[]}){
+export default function Cadastros({categoria,token,operations=[]}:{categoria:string;token:string;operations:string[]}){
 const [rows,setRows]=useState<Row[]>([]),[parents,setParents]=useState<Row[]>([]),[search,setSearch]=useState(""),[offset,setOffset]=useState(0),[total,setTotal]=useState(0),[edit,setEdit]=useState<Partial<Row>|null>(null),[error,setError]=useState(""),[busy,setBusy]=useState(false);
 const [units,setUnits]=useState<string[]>([]);
 const [unitLabels,setUnitLabels]=useState<Record<string,string>>({});
-useEffect(()=>{let active=true;api("/unidades/","GET",undefined,token).then((r:{sigla:string;descricao:string}[])=>{if(active){setUnits(r.map(u=>u.sigla));setUnitLabels(Object.fromEntries(r.map(u=>[u.sigla,u.descricao])))}}).catch(e=>{if(active)setError(String(e))});return()=>{active=false}},[token]);
+useEffect(()=>{if(!["servicos","produtos"].includes(categoria))return;let active=true;api("/unidades/","GET",undefined,token).then((r:{sigla:string;descricao:string}[])=>{if(active){setUnits(r.map(u=>u.sigla));setUnitLabels(Object.fromEntries(r.map(u=>[u.sigla,u.descricao])))}}).catch(e=>{if(active)setError(String(e))});return()=>{active=false}},[token,categoria]);
 const parent=categoria==="tipos"?"grupos":categoria==="servicos"?"tipos":"";
 const contact=["clientes","fornecedores"].includes(categoria),price=["servicos","produtos"].includes(categoria);
 async function load(){try{const r=await api("/cadastros/"+categoria+"/page?limit=20&offset="+offset+"&search="+encodeURIComponent(search),"GET",undefined,token);setRows(r.data);setTotal(r.total);setError("");}catch(e){setError(String(e));}}

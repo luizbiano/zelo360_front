@@ -2,7 +2,7 @@ import {useEffect,useState} from "react";
 import type {FormEvent} from "react";
 import {api} from "../api/client";
 type Unit={sigla:string;descricao:string};
-export default function Unidades({token,operations}:{token:string;operations:string[]}){
+export default function Unidades({token,operations=[]}:{token:string;operations:string[]}){
  const [rows,setRows]=useState<Unit[]>([]),[search,setSearch]=useState(""),[edit,setEdit]=useState<Unit|null>(null),[original,setOriginal]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false);
  async function load(){try{setRows(await api("/unidades/?search="+encodeURIComponent(search),"GET",undefined,token));setError("");}catch(e){setError(String(e));}}
  useEffect(()=>{void load()},[search,token]);
