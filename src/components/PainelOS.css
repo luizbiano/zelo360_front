@@ -5,3 +5,36 @@
 .os-lane h3{flex:none}
 .os-lane-cards{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-gutter:stable;padding-right:4px}
 .os-panel{min-width:0;max-width:100%}
+
+/* Full-width, compact operational workspace. Scope layout changes to OS screen. */
+.shell:has(.os-workspace){grid-template-columns:260px minmax(0,1fr)}
+.shell:has(.os-workspace) main{min-width:0;padding:20px 24px}
+.os-workspace.registry{max-width:none;width:100%;min-width:0}
+.os-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.os-heading h1{font-size:24px;margin:5px 0 0}
+.os-workspace .toolbar{margin:8px 0;gap:8px;flex-wrap:wrap}
+.os-workspace .toolbar button,.os-workspace .toolbar input,.os-workspace .toolbar select{margin:0;padding:8px 10px;font-size:13px;min-height:34px}
+.os-workspace .toolbar label{display:flex;align-items:center;gap:5px;margin:0;font-size:13px;white-space:nowrap}
+.os-workspace .toolbar input[type=checkbox]{min-height:0}
+.os-panel{margin-top:4px}
+.os-panel .toolbar input:not([type=checkbox]){flex:1 1 150px;min-width:120px;max-width:280px}
+.os-count{font-size:12px;margin:4px 0}
+.os-kpis{margin:6px 0 10px;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.os-kpis>div{padding:7px 10px;gap:2px}
+.os-kpis strong{font-size:22px}
+.os-lane{flex-basis:245px;padding:8px}
+.os-ticket{padding:9px;gap:4px;font-size:13px}
+.os-ticket button{margin:4px 0 0;padding:7px 10px;font-size:13px}
+.os-lane h3{margin:2px 0 8px;font-size:14px}
+.os-kanban{height:55vh}
+@media(min-width:1000px) and (min-height:550px){
+.shell:has(.os-board-mode){height:100dvh;min-height:0;overflow:hidden}
+.shell:has(.os-board-mode) aside{min-height:0;overflow-y:auto}
+.shell:has(.os-board-mode) main{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.os-board-mode{flex:1;min-height:0;display:flex;flex-direction:column}
+.os-board-mode .os-heading{flex:none}
+.os-board-mode .os-panel{flex:1;min-height:0;display:flex;flex-direction:column}
+.os-board-mode .os-panel>.toolbar,.os-board-mode .os-kpis,.os-board-mode .os-count{flex:none}
+.os-board-mode .os-kanban{flex:1;min-height:0;height:auto}
+}
+@media(max-width:700px){.shell:has(.os-workspace){grid-template-columns:1fr}.os-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
