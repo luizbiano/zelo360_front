@@ -1,7 +1,7 @@
 import {useEffect,useState} from "react";import {api} from "../api/client";
 type Matrix=Record<string,string[]>;type Profile={id:string;descricao:string};
 const ops=["consultar","incluir","editar","excluir"];
-const labels:Record<string,string>={ordens_servico:"Ordens de serviço",clientes:"Clientes",fornecedores:"Fornecedores",grupos:"Grupos",tipos:"Tipos",servicos:"Serviços",produtos:"Produtos",unidades:"Unidades de medida"};
+const labels:Record<string,string>={ordens_servico:"Ordens de serviço",orcamentos:"Orçamentos",orcamento_precos:"Orçamentos — alterar preços",orcamento_descontos:"Orçamentos — descontos",clientes:"Clientes",fornecedores:"Fornecedores",grupos:"Grupos",tipos:"Tipos",servicos:"Serviços",produtos:"Produtos",unidades:"Unidades de medida"};
 export default function Permissoes({token}:{token:string}){
 const [profiles,setProfiles]=useState<Profile[]>([]),[profile,setProfile]=useState(""),[matrix,setMatrix]=useState<Matrix>({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
 useEffect(()=>{api("/admin/perfis","GET",undefined,token).then(setProfiles).catch(e=>setMessage(String(e)))},[token]);
