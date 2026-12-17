@@ -1,1 +1,7 @@
 .os-panel{margin-top:1rem}.os-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}.os-kpis>div{border:1px solid #cbd5d1;border-radius:8px;padding:12px;display:grid;gap:8px}.os-kpis strong{font-size:1.8rem}.os-kanban{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}.os-lane{flex:0 0 260px;background:#e5eeeb;border-radius:8px;padding:10px;color:#142d29}.os-lane h3{font-size:1rem;margin:4px 0 12px}.os-ticket{background:white;border:1px solid #d4dfdc;border-radius:8px;padding:12px;margin-bottom:10px;display:grid;gap:7px;overflow-wrap:anywhere}.os-ticket p{margin:0}.os-ticket small{display:block}.os-late{color:#b91c1c}.os-aging{display:flex;height:8px;overflow:hidden;border-radius:4px;background:#e2e8f0}.os-legend i{display:inline-block;width:8px;height:8px;margin-right:4px}.os-legend small{font-size:11px}
+/* Viewport-bound board: horizontal scrolling belongs to the board, vertical scrolling to each lane. */
+.os-kanban{height:clamp(180px,45vh,650px);box-sizing:border-box;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;align-items:stretch;padding-bottom:8px;scrollbar-gutter:stable}
+.os-lane{display:flex;flex-direction:column;min-height:0;box-sizing:border-box;overflow:hidden}
+.os-lane h3{flex:none}
+.os-lane-cards{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-gutter:stable;padding-right:4px}
+.os-panel{min-width:0;max-width:100%}
