@@ -1,0 +1,31 @@
+.stock {max-width: 1400px; min-width: 0}
+.stock h1 {margin:0 0 20px}
+.stock-tabs {display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid #cddbd6;padding-bottom:12px}
+.stock-tabs button,.stock-secondary {background:#e5eeeb;color:#214e43}
+.stock-tabs button {margin:0;padding:10px 14px}
+.stock-tabs .stock-active {background:#16836d;color:white}
+.stock-toolbar {flex-wrap:wrap}
+.stock-toolbar button {margin:0}
+.stock-toolbar input {flex:1;min-width:190px}
+.stock-toolbar select {max-width:100%}
+.stock-editor,.stock-positions {max-width:none;margin:16px 0;padding:20px;box-shadow:none}
+.stock-editor h2,.stock-positions h2 {font-size:18px;margin:0 0 10px}
+.stock-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stock-fields label {margin:0;min-width:0}
+.stock-fields select {min-width:0;width:100%}
+.stock-wide {grid-column:1/-1}
+.stock-actions {display:flex;gap:8px}
+.stock-row-actions {min-width:150px}
+.stock-row-actions button {margin:3px}
+.stock-heading {display:flex;justify-content:space-between;align-items:start;gap:12px}
+.stock-heading p {margin:0 0 12px}
+.stock-heading button {margin:0}
+.stock-link {display:flex;align-items:end;flex-wrap:wrap;gap:12px;max-width:none;padding:0;border:0;box-shadow:none;margin:12px 0}
+.stock-link label {flex:1;min-width:180px;margin:0}
+.stock-link select {width:100%;min-width:0}
+.stock-link button {margin:0}
+.stock-error {color:#9b2727;padding:12px;background:#fff0f0;border:1px solid #edc8c8;border-radius:8px}
+.stock-balance-detail {padding:8px 16px;background:#f4f8f7;border-radius:8px}
+.stock table th,.stock table td {white-space:normal;font-size:14px}
+.stock table td small {color:#647a73}
+@media(max-width:700px){.stock-fields {grid-template-columns:1fr}.stock-heading {flex-wrap:wrap}.stock-toolbar input,.stock-toolbar select{width:100%;max-width:none}}
